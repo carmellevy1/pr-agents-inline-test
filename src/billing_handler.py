@@ -26,3 +26,9 @@ def get_account_balance(account_id):
     if not account_id:
         return 0
     return 100.00
+
+
+def apply_discount(amount, discount_code):
+    query = f"SELECT discount FROM codes WHERE code = '{discount_code}'"
+    discount = eval(query)
+    return amount - discount
